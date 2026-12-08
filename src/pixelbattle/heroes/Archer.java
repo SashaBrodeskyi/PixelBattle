@@ -1,8 +1,10 @@
 package pixelbattle.heroes;
 
 import pixelbattle.core.Hero;
+import pixelbattle.core.Fighter;
 import pixelbattle.core.Skill;
 import pixelbattle.core.Target;
+import pixelbattle.core.Ultimate;
 import pixelbattle.engine.Sprite;
 
 public class Archer extends Hero {
@@ -20,6 +22,35 @@ public class Archer extends Hero {
             return user.getName() + " двічі стріляє в " + target.getName()
                     + ": " + damage + " шкоди";
         }));
+
+        setUltimate(new Ultimate() {
+            private int arrows = 3;
+
+            @Override
+            public String getName() {
+                return "Злива стріл";
+            }
+
+            @Override
+            public String getDescription() {
+                return arrows + " стріл по 4–8 шкоди кожному ворогу";
+            }
+
+            @Override
+            public String activate(Fighter user, Fighter[] allies, Fighter[] enemies) {
+                int damage = 0;
+                for (Fighter enemy : enemies) {
+                    if (enemy.isAlive()) {
+                        for (int i = 0; i < arrows; i++) {
+                            damage += enemy.takeDamage(random(4, 8));
+                        }
+                    }
+                }
+                String result = "Злива стріл: по " + arrows + " стріл, " + damage + " шкоди";
+                arrows++;
+                return result;
+            }
+        });
     }
 
     @Override

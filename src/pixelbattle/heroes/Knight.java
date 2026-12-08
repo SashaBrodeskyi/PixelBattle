@@ -21,6 +21,30 @@ public class Knight extends Hero {
             user.setGuarding(true);
             return user.getName() + " піднімає щит";
         }));
+
+        setUltimate(new Ultimate() {
+            @Override
+            public String getName() {
+                return "Небесний молот";
+            }
+
+            @Override
+            public String getDescription() {
+                return "15 шкоди кожному ворогу та оглушення на 1 хід";
+            }
+
+            @Override
+            public String activate(Fighter user, Fighter[] allies, Fighter[] enemies) {
+                int damage = 0;
+                for (Fighter enemy : enemies) {
+                    if (enemy.isAlive()) {
+                        damage += enemy.takeDamage(15);
+                        enemy.stun(1);
+                    }
+                }
+                return "Небесний молот: " + damage + " шкоди, ворогів оглушено";
+            }
+        });
     }
 
     @Override

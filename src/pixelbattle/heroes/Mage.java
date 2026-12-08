@@ -4,6 +4,7 @@ import pixelbattle.core.Hero;
 import pixelbattle.core.Skill;
 import pixelbattle.core.Target;
 import pixelbattle.engine.Sprite;
+import pixelbattle.ultimates.Meteor;
 
 public class Mage extends Hero {
 
@@ -24,5 +25,7 @@ public class Mage extends Hero {
             int healed = target.heal(25);
             return user.getName() + " лікує " + target.getName() + ": +" + healed + " HP";
         }));
+
+        setUltimate(new Meteor());
     }
 }
