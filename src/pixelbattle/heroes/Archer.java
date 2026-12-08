@@ -22,4 +22,8 @@ public class Archer extends Hero {
         }));
     }
 
+    @Override
+    protected int modifyIncomingDamage(int damage) {
+        return chance(25) ? 0 : damage;
+    }
 }

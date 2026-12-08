@@ -5,7 +5,6 @@ import pixelbattle.core.Skill;
 import pixelbattle.core.Target;
 import pixelbattle.engine.Sprite;
 
-/** Слиз — слабкий, але живучий. */
 public class Slime extends Enemy {
 
     public Slime() {
@@ -16,6 +15,8 @@ public class Slime extends Enemy {
                         + target.takeDamage(random(5, 9)) + " шкоди"));
     }
 
-    // TODO 6: пасивка «Регенерація» — перевизначте onTurnStart():
-    //   на початку кожного свого ходу слиз лікується на 6 (heal(6)).
+    @Override
+    protected void onTurnStart() {
+        heal(6);
+    }
 }

@@ -23,4 +23,8 @@ public class Knight extends Hero {
         }));
     }
 
+    @Override
+    protected int modifyIncomingDamage(int damage) {
+        return Math.max(0, damage - 4);
+    }
 }
