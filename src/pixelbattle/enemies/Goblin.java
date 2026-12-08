@@ -5,7 +5,6 @@ import pixelbattle.core.Skill;
 import pixelbattle.core.Target;
 import pixelbattle.engine.Sprite;
 
-/** Гоблін — підступний і швидкий. */
 public class Goblin extends Enemy {
 
     public Goblin() {
@@ -15,6 +14,11 @@ public class Goblin extends Enemy {
                 user.getName() + " б'є кинджалом " + target.getName() + ": "
                         + target.takeDamage(random(8, 12)) + " шкоди"));
 
-        // БОНУС: вміння «Бомба» (перезарядка 3) — 15..22 шкоди та оглушення на 1 хід.
+        addSkill(new Skill("Бомба", Target.ENEMY, 3, (user, target) -> {
+            int damage = target.takeDamage(random(15, 22));
+            target.stun(1);
+            return user.getName() + " кидає бомбу в " + target.getName()
+                    + ": " + damage + " шкоди та оглушення";
+        }));
     }
 }

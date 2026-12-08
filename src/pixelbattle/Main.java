@@ -4,6 +4,8 @@ import pixelbattle.core.Fighter;
 import pixelbattle.enemies.Goblin;
 import pixelbattle.enemies.Ogre;
 import pixelbattle.enemies.Slime;
+import pixelbattle.enemies.Skeleton;
+import pixelbattle.enemies.Slug;
 import pixelbattle.engine.BattlePanel;
 import pixelbattle.heroes.Archer;
 import pixelbattle.heroes.Knight;
@@ -12,17 +14,12 @@ import pixelbattle.heroes.Mage;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * Pixel Battle — покрокова битва.
- * Точка входу: створює команди та відкриває вікно гри.
- */
 public class Main {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             Fighter[] heroes = { new Knight(), new Mage(), new Archer() };
-            Fighter[] enemies = { new Slime(), new Goblin(), new Ogre() };
-            // БОНУС: додайте сюди нового ворога, наприклад new Skeleton()
+            Fighter[] enemies = { new Slime(), new Goblin(), new Ogre(), new Skeleton(), new Slug() };
 
             BattlePanel battle = new BattlePanel(heroes, enemies);
 
